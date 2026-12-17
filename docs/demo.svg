@@ -4,7 +4,7 @@
 <g font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12.5" fill="#e6edf3" xml:space="preserve">
 <text x="20" y="57" xml:space="preserve"><tspan fill="#8b949e">$</tspan><tspan fill="#ffffff" font-weight="bold"> homerunner doctor</tspan></text>
 <text x="20" y="75" xml:space="preserve">  yes  the gh CLI is installed</text>
-<text x="20" y="93" xml:space="preserve">  yes  gh is signed in as YauhenBichel</text>
+<text x="20" y="93" xml:space="preserve">  yes  gh is signed in as you</text>
 <text x="20" y="111" xml:space="preserve">  NO   this is Linux (systemd user services): darwin</text>
 <text x="20" y="129" xml:space="preserve">       the runner works elsewhere; homerunner cannot keep it alive there yet</text>
 <text x="20" y="147" xml:space="preserve">  ---  latest runner release: 2.338.2</text>

@@ -27,7 +27,7 @@ PRIVATE = RepoFacts(private=True, archived=False, admin=True)
 def test_a_public_repository_is_refused() -> None:
     """A self-hosted runner on a public repository executes code from anyone's pull request, on
     this machine. That is the mistake this tool exists to prevent, so it is the first test."""
-    repo = Repo("YauhenBichel", "moe-fit")
+    repo = Repo("example-org", "public-repo")
     with pytest.raises(Refused) as exc:
         check_allowed(repo, RepoFacts(private=False, archived=False, admin=True))
     message = str(exc.value)
@@ -56,13 +56,13 @@ def test_without_admin_it_is_refused_before_anything_is_downloaded() -> None:
 
 
 @pytest.mark.parametrize("text", [
-    "YauhenBichel/moe-fit",
-    "https://github.com/YauhenBichel/moe-fit",
-    "https://github.com/YauhenBichel/moe-fit.git",
-    "  YauhenBichel/moe-fit  ",
+    "example-org/public-repo",
+    "https://github.com/example-org/public-repo",
+    "https://github.com/example-org/public-repo.git",
+    "  example-org/public-repo  ",
 ])
 def test_a_repository_can_be_named_the_ways_people_paste_it(text: str) -> None:
-    assert parse_repo(text) == Repo("YauhenBichel", "moe-fit")
+    assert parse_repo(text) == Repo("example-org", "public-repo")
 
 
 @pytest.mark.parametrize("text", ["", "no-slash", "/leading", "trailing/", "a/b/c", "a b/c"])
@@ -72,7 +72,7 @@ def test_nonsense_names_are_refused(text: str) -> None:
 
 
 def test_one_service_per_repository_named_after_it() -> None:
-    assert unit_name(Repo("YauhenBichel", "llm-harness")) == "homerunner-yauhenbichel-llm-harness"
+    assert unit_name(Repo("example-org", "private-repo")) == "homerunner-example-org-private-repo"
 
 
 def test_two_repositories_of_the_same_name_do_not_collide() -> None:
@@ -84,8 +84,8 @@ def test_two_repositories_of_the_same_name_do_not_collide() -> None:
 
 
 def test_the_host_label_is_what_a_workflow_targets() -> None:
-    assert labels(host="yserver") == ["yserver"]
-    assert labels(["gpu", "GPU", " "], host="yserver") == ["yserver", "gpu"]
+    assert labels(host="my-box") == ["my-box"]
+    assert labels(["gpu", "GPU", " "], host="my-box") == ["my-box", "gpu"]
 
 
 def test_the_unit_yields_to_whatever_the_machine_is_for() -> None:
