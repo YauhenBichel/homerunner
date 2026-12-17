@@ -16,7 +16,7 @@ import pytest
 from homerunner import github
 from homerunner.plan import Refused, Repo
 
-REPO = Repo("YauhenBichel", "llm-harness")
+REPO = Repo("example-org", "private-repo")
 
 
 class FakeRun:
@@ -46,7 +46,7 @@ def test_facts_are_read_from_gh(monkeypatch: pytest.MonkeyPatch) -> None:
         {"private": True, "archived": False, "admin": True, "fork": False})))
     facts = github.facts(REPO)
     assert facts.private and facts.admin and not facts.archived
-    assert fake.calls[0][:3] == ["gh", "api", "repos/YauhenBichel/llm-harness"]
+    assert fake.calls[0][:3] == ["gh", "api", "repos/example-org/private-repo"]
 
 
 def test_a_missing_field_is_read_as_false_not_as_permission(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -97,8 +97,8 @@ def test_signed_in_as_returns_none_rather_than_raising(monkeypatch: pytest.Monke
 
 
 def test_runners_of_a_repository_are_listed(monkeypatch: pytest.MonkeyPatch) -> None:
-    use(monkeypatch, FakeRun(json.dumps([{"name": "yserver", "status": "online",
-                                          "labels": ["self-hosted", "yserver"]}])))
+    use(monkeypatch, FakeRun(json.dumps([{"name": "my-box", "status": "online",
+                                          "labels": ["self-hosted", "my-box"]}])))
     found = github.runners(REPO)
     assert found[0]["status"] == "online"
 

@@ -9,7 +9,7 @@ The picture is real output, captured on macOS, where `doctor` correctly says tha
 ```console
 $ homerunner doctor
   yes  the gh CLI is installed
-  yes  gh is signed in as YauhenBichel
+  yes  gh is signed in as you
   NO   this is Linux (systemd user services): darwin
        the runner works elsewhere; homerunner cannot keep it alive there yet
   ---  latest runner release: 2.338.2
@@ -51,8 +51,8 @@ Point a workflow at it:
 ## The refusal
 
 ```console
-$ homerunner add YauhenBichel/moe-fit
-homerunner: YauhenBichel/moe-fit is public. A self-hosted runner on a public repository runs code
+$ homerunner add you/your-public-repo
+homerunner: you/your-public-repo is public. A self-hosted runner on a public repository runs code
 from anyone's pull request on this machine, with your files and your keys. Use a hosted runner, or
 pass --i-know-this-is-public if this machine is disposable.
 ```
